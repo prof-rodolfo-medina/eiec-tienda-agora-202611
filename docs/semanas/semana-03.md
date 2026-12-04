@@ -20,12 +20,11 @@ Usar la pirámide de pruebas para decidir qué probar y dónde, separar las bate
 
 | Min | Actividad | Mensaje clave |
 |---|---|---|
-| 0–8 | La pirámide aplicada a Tienda Ágora: ¿qué hay en cada nivel? | Muchas unitarias, menos de API, pocas de humo |
-| 8–18 | Unitaria sobre `CartStore` vs. prueba de API del flujo de carrito | La unitaria localiza; la de API protege el contrato |
-| 18–28 | Marcadores, fixtures y el `conftest.py` que aísla cada prueba | Una prueba que depende de otra es una prueba frágil |
-| 28–40 | Demo: dividir el pipeline en jobs `unit` y `api` en paralelo con informes JUnit | Paralelizar acorta el feedback |
-| 40–50 | Laboratorio: elegir una historia del backlog | — |
-| 50–60 | Dudas sobre la **actividad 1** (entrega según el aula) | Fork, rama, commit, PR: origen y destino claros |
+| 0–5 | Puente con la clase 2: leer el log del PR rojo y su informe JUnit | El informe cuenta qué falló sin entrar al servidor de CI |
+| 5–25 | Tipos de pruebas y la pirámide aplicada a Tienda Ágora; una unitaria sobre `CartStore` y una de API del flujo de carrito, línea por línea; marcadores y el `conftest.py` | La unitaria localiza; la de API protege el contrato |
+| 25–45 | Demo: dividir la fase de commit en los jobs `lint`, `unit` y `api` con informes JUnit; actualizar los checks exigidos de `main`; pipeline rojo y verde | Paralelizar acorta el feedback; cada job es un check |
+| 45–50 | Laboratorio: elegir una historia del backlog | — |
+| 50–60 | Dudas sobre la **actividad 1** (entrega: consulta el aula) | Fork, rama, commit, PR: origen y destino claros |
 
 ## Laboratorio
 
@@ -60,11 +59,18 @@ jobs:
 
 Publica los XML con `actions/upload-artifact` y, si quieres verlos en el resumen del run, con una acción de informes JUnit.
 
+> [!WARNING]
+> **Dos trampas al dividir el job.**
+> - El check `commit-stage` deja de existir y aparecen tres nuevos: `lint`, `unit` y `api`. La regla de `main` seguirá esperando `commit-stage` (*Expected — Waiting for status to be reported*) y ningún PR se podrá fusionar. Edita el ruleset: *Settings → Rules → Rulesets → proteger-main → Require status checks to pass*, quita `commit-stage` y añade los tres. Si no aparecen en *Add checks*, deja que el workflow corra una vez en el PR (o *Actions → Run workflow*) y recarga.
+> - Dos jobs no pueden subir un artefacto con el mismo nombre: usa, por ejemplo, `informe-unit-${{ github.sha }}` e `informe-api-${{ github.sha }}`.
+>
+> El `ci.yml` del repositorio del curso no cambia esta semana: sigue con el job `commit-stage`. Esta división es solo para tu fork.
+
 ### Nivel avanzado
 
 - **Pruebas de aceptación** en lenguaje natural (Tema 5.3) con `pytest-bdd`: un escenario *Dado / Cuando / Entonces* para "comprar con código de descuento".
-- **Cuarentena** (Tema 5.4): marca una prueba como `@pytest.mark.skip(reason=...)` con un issue asociado y explica cuándo se justifica.
-- Ejecuta los smoke tests contra tu API local: `make run` en una terminal y `make smoke` en otra.
+- **Cuarentena** (Tema 5.4): marca una prueba como `@pytest.mark.skip(reason=...)` y explica en tu bitácora cuándo se justifica y cuándo debe salir de la cuarentena. Si quieres asociarla a un *issue*, actívalos antes en tu fork (*Settings → General → Features → Issues*): en los forks vienen desactivados.
+- Ejecuta los smoke tests contra tu API local: `make run` en una terminal y `make smoke` en otra. En Git Bash (sin `make`): `uvicorn app.main:app --reload` en una terminal y, en otra, `BASE_URL=http://127.0.0.1:8000 python -m pytest -q -m smoke`.
 
 ## Evidencia de la semana (en tu bitácora; no se entrega)
 
@@ -79,5 +85,5 @@ Publica los XML con `actions/upload-artifact` y, si quieres verlos en el resumen
 
 ## Notas para el docente
 
-- Material de la edición anterior reutilizable: guion del Tema 5 con la demo roja/verde de `/health`.
-- Tener lista una rama con `/products/count` mal ordenado para mostrar el error 422.
+- Demos en el fork de demostración, nunca en el repositorio del curso. Sincronizar antes el fork por PR (rama `sync/semana-03`).
+- Ramas de respaldo con prefijo `demo/s3-`: el `ci.yml` dividido, un PR rojo de API y, opcional, `/products/count` declarado después de `/products/{product_id}` para mostrar el error 422.
