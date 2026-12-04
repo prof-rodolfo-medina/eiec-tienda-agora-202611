@@ -1,5 +1,7 @@
 # Bitácora del proyecto Tienda Ágora
 
+JME cambio.
+
 > Este archivo es **tuyo**: complétalo en tu fork. Una entrada por semana, enlazando evidencia (PR, runs, capturas).
 
 ## Equipo
