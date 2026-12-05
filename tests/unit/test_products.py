@@ -19,3 +19,13 @@ def test_get_product_returns_existing_product():
 
 def test_get_product_returns_none_when_missing():
     assert get_product(999) is None
+
+
+def test_get_product_returns_tacos_de_suadero():
+    product = get_product(4)
+
+    assert product is not None
+    assert product["id"] == 4
+    assert product["name"] == "Tacos de suadero"
+    assert product["price"] == 20.10
+    assert product["stock"] == 30
