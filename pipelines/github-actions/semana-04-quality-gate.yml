@@ -35,6 +35,9 @@ jobs:
       - run: pip install -r requirements-dev.txt
 
       - name: Pruebas con umbral de cobertura
+        # shell: bash activa pipefail. Sin él, el paso toma el código de salida
+        # de tee (siempre 0) y el umbral nunca pondría el check en rojo.
+        shell: bash
         run: |
           python -m pytest -q --cov=app --cov-report=xml:coverage.xml \
             --cov-report=term-missing --cov-fail-under=${COVERAGE_MIN} | tee cov.txt

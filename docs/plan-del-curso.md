@@ -32,8 +32,8 @@ El proyecto **no se entrega ni se califica**. Lo que cuenta para la calificació
 
 | Elemento del aula | Puntos | Se presenta | Fecha de entrega* | Se resuelve | Cómo te prepara Tienda Ágora |
 |---|---|---|---|---|---|
-| **Actividad 1.** Caso práctico: pull requests en GitHub | 6.0 | Clase 2 (semana 2) | 14/12/2026 | Clase 4 (semana 4) | Semanas 1 y 2: fork, ramas, commits, PR, protección de `main` |
-| **Actividad 2.** Caso práctico: primer servidor de Jenkins y primer pipeline | 5.0 | Clase 5 (semana 5) | 18/01/2027 | Clase 7 (semana 7) | Semanas 2 a 5: fases del pipeline, informes JUnit, Jenkinsfile |
+| **Actividad 1.** Caso práctico: pull requests en GitHub | 6.0 | Clase 2 (semana 2) | Consulta el aula | Clase 4 (semana 4) | Semanas 1 y 2: fork, ramas, commits, PR, protección de `main` |
+| **Actividad 2.** Caso práctico: primer servidor de Jenkins y primer pipeline | 5.0 | Clase 5 (semana 5) | Consulta el aula | Clase 7 (semana 7) | Semanas 2 a 5: fases del pipeline, informes JUnit, Jenkinsfile |
 | **Microtests** 1.1 a 10.5 (54 en total) | 4.0 | Cada semana, con su tema | 31/01/2027 | — | La guía semanal indica qué apartados leer antes de cada clase |
 | **Total de evaluación continua** | **15.0** | | | | Se puede sumar hasta un máximo de 10 |
 | **Examen final** | — | | Semana 8 | | Clase 8: repaso y simulacro en Wooclap |
@@ -64,11 +64,11 @@ Semanas y clases según la programación semanal del aula. **Clases por Zoom los
 | 1 | 23 – 27 nov 2026 | T1 Introducción · T2 Control de versiones | **Clase 1** (jue 26 nov) y presentación del curso (90 min) | Microtests 1.1–1.6 y 2.1–2.6 | Fork, entorno local o Codespace, CI verde, diagnóstico de madurez, `git bisect` | Alta en Azure for Students y AWS Educate |
 | 2 | 30 nov – 4 dic | T3 Flujos con Git · T4 Fases de la entrega continua | **Clase 2** (jue 3 dic) y presentación de la actividad 1 (60 min) | **Act. 1 publicada** · Microtests 3.x y 4.x | `main` protegida, check obligatorio, PR rojo y PR verde | — |
 | 3 | 7 – 11 dic | T5 Pruebas | **Clase 3** (jue 10 dic, 60 min) | Microtests 5.x · Act. 1 en curso | Historia del backlog con pruebas unitarias y de API; JUnit | — |
-| 4 | 14 – 18 dic | T6 Evaluación y calidad del código | **Clase 4** (jue 17 dic) y resolución de la actividad 1 (90 min) | **Act. 1: entrega 14/12** · Microtests 6.x | Quality gate de cobertura, revisión entre pares, retrospectiva | — |
+| 4 | 14 – 18 dic | T6 Evaluación y calidad del código | **Clase 4** (jue 17 dic) y resolución de la actividad 1 (90 min) | **Act. 1: entrega** (fecha: consulta el aula) · Microtests 6.x | Quality gate de cobertura, revisión entre pares, retrospectiva | — |
 | — | 21 dic – 3 ene | **Periodo no lectivo** | — | — | Solo opcional: ponerse al día ([receso](semanas/receso.md)) | — |
 | 5 | 4 – 8 ene 2027 | T7 Jenkins | **Clase 5** (jue 7 ene) y presentación de la actividad 2 (60 min) | **Act. 2 publicada** · Microtests 7.x | El mismo pipeline como Jenkinsfile | Opcional: Jenkins en VM de Azure |
 | 6 | 11 – 15 ene | T8 GitLab · T9 Otras herramientas y artefactos | **Clase 6** (jue 14 ene, 60 min) | Microtests 8.x y 9.x · Act. 2 en curso | Imagen única versionada en GHCR; pipeline equivalente en GitLab | GHCR |
-| 7 | 18 – 22 ene | T10 Modelos de despliegue | **Clase 7** (jue 21 ene) y resolución de la actividad 2 (90 min) | **Act. 2: entrega 18/01** · Microtests 10.x | Staging → aprobación → producción con smoke tests; feature flag; marcha atrás | **Azure** App Service F1 · **AWS** EC2 |
+| 7 | 18 – 22 ene | T10 Modelos de despliegue | **Clase 7** (jue 21 ene) y resolución de la actividad 2 (90 min) | **Act. 2: entrega** (fecha: consulta el aula) · Microtests 10.x | Staging → aprobación → producción con smoke tests; feature flag; marcha atrás | **Azure** App Service F1 · **AWS** EC2 |
 | 8 | 25 – 29 ene | Repaso | **Clase 8** (entre lun 25 y mié 27 ene, por confirmar): repaso y **simulacro del examen en Wooclap** (90 min) | **Examen final** (fecha en el aula) · Microtests hasta el 31/01 | Cierre opcional: diagnóstico final y **limpieza de la nube** | Eliminar recursos |
 
 Guías: [semana 1](semanas/semana-01.md) · [2](semanas/semana-02.md) · [3](semanas/semana-03.md) · [4](semanas/semana-04.md) · [receso](semanas/receso.md) · [5](semanas/semana-05.md) · [6](semanas/semana-06.md) · [7](semanas/semana-07.md) · [8](semanas/semana-08.md) · [repaso](semanas/repaso-examen.md) · [simulacro Wooclap](semanas/simulacro-wooclap.md) · [actividades del aula](actividades/README.md)
