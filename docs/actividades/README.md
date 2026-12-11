@@ -9,8 +9,8 @@ La suma de todas las actividades es de **15 puntos**; puedes hacer las que prefi
 
 | Actividad | Puntos | Se presenta | Entrega* | Se resuelve |
 |---|---|---|---|---|
-| Actividad 1. Caso práctico: pull requests en GitHub | 6.0 | Clase 2 | 14/12/2026 | Clase 4 |
-| Actividad 2. Caso práctico: primer servidor de Jenkins y primer pipeline | 5.0 | Clase 5 | 18/01/2027 | Clase 7 |
+| Actividad 1. Caso práctico: pull requests en GitHub | 6.0 | Clase 2 | Consulta el aula | Clase 4 |
+| Actividad 2. Caso práctico: primer servidor de Jenkins y primer pipeline | 5.0 | Clase 5 | Consulta el aula | Clase 7 |
 | Microtests 1.1 a 10.5 (54) | 4.0 | Con cada tema | 31/01/2027 | — |
 
 \* Según la programación semanal publicada. Revisa siempre el aula.
