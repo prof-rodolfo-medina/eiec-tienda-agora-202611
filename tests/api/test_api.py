@@ -83,3 +83,43 @@ def test_products_count_endpoint_returns_total(client):
 
     assert response.status_code == 200
     assert response.json() == {"count": len(catalog)}
+
+
+def test_product_detail_returns_product_when_found(client):
+    response = client.get("/products/1")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["id"] == 1
+    assert {"name", "price", "stock"} <= body.keys()
+
+
+def test_get_cart_returns_items(client):
+    cart_id = client.post("/carts").json()["cart_id"]
+    client.post(f"/carts/{cart_id}/items", json={"product_id": 1, "quantity": 2})
+
+    response = client.get(f"/carts/{cart_id}")
+
+    assert response.status_code == 200
+    body = response.json()
+    assert body["cart_id"] == cart_id
+    assert len(body["items"]) == 1
+    item = body["items"][0]
+    assert item["product_id"] == 1
+    assert item["quantity"] == 2
+    assert item["subtotal"] == 25.0
+    assert "name" in item
+
+
+def test_get_missing_cart_returns_404(client):
+    response = client.get("/carts/999")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Cart not found"
+
+
+def test_get_total_for_missing_cart_returns_404(client):
+    response = client.get("/carts/999/total")
+
+    assert response.status_code == 404
+    assert response.json()["detail"] == "Cart not found"

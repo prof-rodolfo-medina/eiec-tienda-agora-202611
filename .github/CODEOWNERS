@@ -1,0 +1,5 @@
+# Propietarios de rutas críticas del repositorio (Semana 4 · Tema 6)
+# GitHub solicita revisión automáticamente al dueño indicado cuando un PR toca estas rutas.
+.github/ @eztlicoatl91
+app/cart.py @eztlicoatl91
+app/main.py @eztlicoatl91

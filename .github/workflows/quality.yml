@@ -1,0 +1,56 @@
+# SEMANA 4 · Tema 6 · Puerta de calidad (quality gate)
+# Añade señales de calidad al Pull Request:
+#   1. Linter y formateo estricto con Ruff (reglas E, F, W, I, B, UP + formato).
+#   2. Umbral de cobertura (--cov-fail-under) acordado en 95 %.
+#   3. Resumen de cobertura visible en la pestaña "Summary" del run.
+#   4. (Opcional) Análisis con SonarQube Cloud si existe SONAR_TOKEN.
+name: Quality gate
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  COVERAGE_MIN: "95"
+  SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+
+jobs:
+  coverage-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0  # SonarQube necesita el historial para el análisis de PR
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - run: pip install -r requirements-dev.txt
+
+      - name: Linter y formato estricto (Ruff)
+        run: |
+          ruff check app tests
+          ruff format --check app tests
+
+      - name: Pruebas con umbral de cobertura
+        run: |
+          python -m pytest -q --cov=app --cov-report=xml:coverage.xml \
+            --cov-report=term-missing --cov-fail-under=${COVERAGE_MIN} | tee cov.txt
+
+      - name: Resumen en el run
+        if: always()
+        run: |
+          echo "## Cobertura (mínimo acordado: ${COVERAGE_MIN} %)" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          grep -E "^(Name|app/|TOTAL)" cov.txt >> "$GITHUB_STEP_SUMMARY" || true
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: SonarQube Cloud (opcional)
+        if: ${{ env.SONAR_TOKEN != '' }}
+        uses: SonarSource/sonarqube-scan-action@v8
